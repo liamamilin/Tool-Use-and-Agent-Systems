@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.36">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>20&nbsp; Chapter 19 — Multi-Agent Systems – Volume IV: Tool Use and Agent Systems</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../chapters/ch20.html" rel="next">
+<link href="../chapters/ch18.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-845c23b38eaddc0f92fda52bfe77a8c8.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/part6.html">Part VI — Applied Agent Systems</a></li><li class="breadcrumb-item"><a href="../chapters/ch19.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 19 — Multi-Agent Systems</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Volume IV: Tool Use and Agent Systems</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../intro.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introduction</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part I — From Text to Action</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Chapter 1 — Text Is Not Action</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Chapter 2 — Model, Tool, Agent, and System</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Chapter 3 — What Makes an Agent</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chapter 4 — The Action Boundary</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part II — Tool Use Foundations</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Chapter 5 — Tools as External Capabilities</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Chapter 6 — Tool Schemas and Affordances</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Chapter 7 — Tool Selection and Argument Construction</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Chapter 8 — Tool Results and Observations</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part III — Structured Tool Interfaces</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Chapter 9 — Function Calling as Interface Contract</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Chapter 10 — Valid Calls, Invalid Calls, and Repair</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Chapter 11 — Tool Choice Control and Result Packaging</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part IV — The Agent Loop</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Chapter 12 — Goal, State, Environment, Action, Observation</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Chapter 13 — Plan, Execute, Observe, Revise</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Chapter 14 — Continuation, Stopping, and Feedback Control</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part5.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part V — Agent Roles and Execution Strategy</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Chapter 15 — Planner, Worker, Critic, Executor, Supervisor</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch16.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Chapter 16 — Task Decomposition and Dependencies</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch17.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">Chapter 17 — Checkpoints, Validation, and Uncertainty</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../chapters/part6.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Part VI — Applied Agent Systems</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch18.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — Coding Agents and Software Workflows</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch19.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 19 — Multi-Agent Systems</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../chapters/ch20.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 20 — Human-in-the-Loop and Agent Failure Modes</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../summary.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Summary</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">References</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#why-multiple-agents" id="toc-why-multiple-agents" class="nav-link active" data-scroll-target="#why-multiple-agents"><span class="header-section-number">20.1</span> Why Multiple Agents?</a></li>
+  <li><a href="#communication-patterns" id="toc-communication-patterns" class="nav-link" data-scroll-target="#communication-patterns"><span class="header-section-number">20.2</span> Communication Patterns</a>
+  <ul class="collapse">
+  <li><a href="#shared-context" id="toc-shared-context" class="nav-link" data-scroll-target="#shared-context"><span class="header-section-number">20.2.1</span> Shared Context</a></li>
+  <li><a href="#message-passing" id="toc-message-passing" class="nav-link" data-scroll-target="#message-passing"><span class="header-section-number">20.2.2</span> Message Passing</a></li>
+  <li><a href="#blackboard-architecture" id="toc-blackboard-architecture" class="nav-link" data-scroll-target="#blackboard-architecture"><span class="header-section-number">20.2.3</span> Blackboard Architecture</a></li>
+  </ul></li>
+  <li><a href="#coordination-mechanisms" id="toc-coordination-mechanisms" class="nav-link" data-scroll-target="#coordination-mechanisms"><span class="header-section-number">20.3</span> Coordination Mechanisms</a>
+  <ul class="collapse">
+  <li><a href="#leader-follower" id="toc-leader-follower" class="nav-link" data-scroll-target="#leader-follower"><span class="header-section-number">20.3.1</span> Leader-Follower</a></li>
+  <li><a href="#voting-and-consensus" id="toc-voting-and-consensus" class="nav-link" data-scroll-target="#voting-and-consensus"><span class="header-section-number">20.3.2</span> Voting and Consensus</a></li>
+  <li><a href="#hierarchical" id="toc-hierarchical" class="nav-link" data-scroll-target="#hierarchical"><span class="header-section-number">20.3.3</span> Hierarchical</a></li>
+  </ul></li>
+  <li><a href="#conflict-scenarios" id="toc-conflict-scenarios" class="nav-link" data-scroll-target="#conflict-scenarios"><span class="header-section-number">20.4</span> Conflict Scenarios</a></li>
+  <li><a href="#failure-modes-in-multi-agent-systems" id="toc-failure-modes-in-multi-agent-systems" class="nav-link" data-scroll-target="#failure-modes-in-multi-agent-systems"><span class="header-section-number">20.5</span> Failure Modes in Multi-Agent Systems</a>
+  <ul class="collapse">
+  <li><a href="#cascading-failures" id="toc-cascading-failures" class="nav-link" data-scroll-target="#cascading-failures"><span class="header-section-number">20.5.1</span> Cascading Failures</a></li>
+  <li><a href="#coordination-overhead" id="toc-coordination-overhead" class="nav-link" data-scroll-target="#coordination-overhead"><span class="header-section-number">20.5.2</span> Coordination Overhead</a></li>
+  <li><a href="#groupthink" id="toc-groupthink" class="nav-link" data-scroll-target="#groupthink"><span class="header-section-number">20.5.3</span> Groupthink</a></li>
+  <li><a href="#free-riding" id="toc-free-riding" class="nav-link" data-scroll-target="#free-riding"><span class="header-section-number">20.5.4</span> Free-Riding</a></li>
+  </ul></li>
+  <li><a href="#design-principles-for-robust-multi-agent-systems" id="toc-design-principles-for-robust-multi-agent-systems" class="nav-link" data-scroll-target="#design-principles-for-robust-multi-agent-systems"><span class="header-section-number">20.6</span> Design Principles for Robust Multi-Agent Systems</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/part6.html">Part VI — Applied Agent Systems</a></li><li class="breadcrumb-item"><a href="../chapters/ch19.html"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 19 — Multi-Agent Systems</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Chapter 19 — Multi-Agent Systems</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="why-multiple-agents" class="level2" data-number="20.1">
+<h2 data-number="20.1" class="anchored" data-anchor-id="why-multiple-agents"><span class="header-section-number">20.1</span> Why Multiple Agents?</h2>
+<p>A single agent, no matter how capable, operates within the constraints of one context window, one model, and one reasoning process. Multi-agent systems overcome these limitations by distributing work across multiple agents, each with specialized capabilities, knowledge, or perspectives.</p>
+<p>The motivations for using multiple agents are compelling:</p>
+<ul>
+<li><p><strong>Role specialization</strong>: Different agents can be optimized for different tasks. One agent might be fine-tuned for code generation, another for reasoning about system architecture, and a third for security analysis. Each operates with a prompt and context tailored to its role.</p></li>
+<li><p><strong>Parallel work</strong>: Multiple agents can work simultaneously on independent subtasks, reducing the total wall-clock time for complex projects. While one agent modifies the frontend, another can update the backend API, and a third can draft documentation.</p></li>
+<li><p><strong>Diverse expertise</strong>: Agents can be initialized with different knowledge bases, tools, or even different underlying models. This diversity reduces the risk of a single failure mode affecting all parts of the system.</p></li>
+<li><p><strong>Debate and critique</strong>: Multiple agents can challenge each other’s conclusions, producing higher-quality outputs through structured disagreement. This mirrors the academic peer-review process, where multiple independent reviewers catch errors that a single reviewer would miss.</p></li>
+<li><p><strong>Scalability</strong>: Multi-agent architectures can scale by adding more worker agents to handle increased workload, without requiring more capable (and expensive) individual agents.</p></li>
+</ul>
+</section>
+<section id="communication-patterns" class="level2" data-number="20.2">
+<h2 data-number="20.2" class="anchored" data-anchor-id="communication-patterns"><span class="header-section-number">20.2</span> Communication Patterns</h2>
+<p>Agents in a multi-agent system must communicate to share information, coordinate actions, and resolve conflicts. The communication pattern chosen significantly impacts the system’s performance, reliability, and complexity.</p>
+<section id="shared-context" class="level3" data-number="20.2.1">
+<h3 data-number="20.2.1" class="anchored" data-anchor-id="shared-context"><span class="header-section-number">20.2.1</span> Shared Context</h3>
+<p>The simplest communication pattern is shared context: all agents read from and write to a common data store. This could be a shared file system, a database, a vector store for semantic memory, or a simple shared text buffer. Agents operate on the shared context independently, much like developers working on files in a shared repository.</p>
+<p><strong>Advantages:</strong> Simple to implement, natural fit for many workflows, easy to audit (the shared context is the single source of truth).</p>
+<p><strong>Disadvantages:</strong> Concurrency issues (agents may overwrite each other’s changes), scaling bottlenecks (all agents contend for the same resource), and security concerns (all agents have access to all context).</p>
+</section>
+<section id="message-passing" class="level3" data-number="20.2.2">
+<h3 data-number="20.2.2" class="anchored" data-anchor-id="message-passing"><span class="header-section-number">20.2.2</span> Message Passing</h3>
+<p>In message-passing architectures, agents communicate by sending structured messages to each other, either directly (point-to-point) or through a message bus. Each message contains a sender, recipient, payload, and metadata (timestamp, message type, correlation ID).</p>
+<p><strong>Advantages:</strong> Loose coupling (agents don’t need to know each other’s internal state), natural support for asynchronous communication, good scalability through message queues.</p>
+<p><strong>Disadvantages:</strong> More complex to implement, requires message format agreements, messages can be lost or delayed, debugging is harder because communication is distributed.</p>
+<p>Message passing is the dominant communication pattern in production multi-agent systems, often implemented using pub/sub message brokers, task queues, or agent-specific message protocols.</p>
+</section>
+<section id="blackboard-architecture" class="level3" data-number="20.2.3">
+<h3 data-number="20.2.3" class="anchored" data-anchor-id="blackboard-architecture"><span class="header-section-number">20.2.3</span> Blackboard Architecture</h3>
+<p>A blackboard architecture uses a shared data structure (the “blackboard”) that agents read from and write to, but with a structured process for managing contributions. Agents register as contributors to specific sections of the blackboard and are notified when new information relevant to their specialization is added.</p>
+<p><strong>Advantages:</strong> Structured coordination without tight coupling, natural support for incremental problem-solving, agents join and leave without disrupting the system.</p>
+<p><strong>Disadvantages:</strong> The blackboard becomes a bottleneck and a complex data structure to manage, notification logic can grow intricate, and the architecture works best for problems that can be incrementally solved — not all problems fit this model.</p>
+</section>
+</section>
+<section id="coordination-mechanisms" class="level2" data-number="20.3">
+<h2 data-number="20.3" class="anchored" data-anchor-id="coordination-mechanisms"><span class="header-section-number">20.3</span> Coordination Mechanisms</h2>
+<p>Beyond how agents communicate, multi-agent systems need mechanisms for coordinating their actions — deciding who does what, in what order, and with what authority.</p>
+<section id="leader-follower" class="level3" data-number="20.3.1">
+<h3 data-number="20.3.1" class="anchored" data-anchor-id="leader-follower"><span class="header-section-number">20.3.1</span> Leader-Follower</h3>
+<p>A leader agent assigns tasks to follower agents and aggregates their results. The leader handles planning and coordination; followers execute specific tasks. This mirrors the Planner-Worker pattern from Chapter 15, scaled to multiple workers operating in parallel.</p>
+<p><strong>Strengths:</strong> Simple, clear authority structure, easy to add workers. <strong>Weaknesses:</strong> The leader is a single point of failure, the leader may become a bottleneck with many workers, followers have limited autonomy.</p>
+</section>
+<section id="voting-and-consensus" class="level3" data-number="20.3.2">
+<h3 data-number="20.3.2" class="anchored" data-anchor-id="voting-and-consensus"><span class="header-section-number">20.3.2</span> Voting and Consensus</h3>
+<p>Multiple agents independently evaluate options and vote: majority vote, weighted vote (by expertise or confidence), or consensus (all must agree). This is effective for quality-critical decisions like code review, resource allocation, or plan selection.</p>
+<p><strong>Strengths:</strong> High-quality decisions through aggregation of diverse perspectives, natural resistance to individual errors. <strong>Weaknesses:</strong> Slow (requires multiple agents to process each decision), can deadlock on contentious decisions, vulnerable to groupthink if agents are not truly independent.</p>
+</section>
+<section id="hierarchical" class="level3" data-number="20.3.3">
+<h3 data-number="20.3.3" class="anchored" data-anchor-id="hierarchical"><span class="header-section-number">20.3.3</span> Hierarchical</h3>
+<p>Agents are organized in a tree structure, with higher-level agents delegating to lower-level agents. Each level abstracts away the details of the level below. A project-level agent decomposes a goal into module-level tasks; module-level agents further decompose into file-level changes; file-level agents execute individual edits.</p>
+<p><strong>Strengths:</strong> Natural decomposition of complex tasks, each agent operates at its appropriate abstraction level, clear escalation paths. <strong>Weaknesses:</strong> Latency accumulates through multiple levels, rigid structure may not suit all problems, coordination across branches requires upward communication.</p>
+</section>
+</section>
+<section id="conflict-scenarios" class="level2" data-number="20.4">
+<h2 data-number="20.4" class="anchored" data-anchor-id="conflict-scenarios"><span class="header-section-number">20.4</span> Conflict Scenarios</h2>
+<p>Multiple agents inevitably produce conflicts. Understanding conflict types helps design systems that detect and resolve them.</p>
+<p><strong>Contradictory outputs</strong>: Two agents produce different answers to the same question. This can be resolved through voting (prefer the answer with higher confidence or more support), evidence-based arbitration (which answer has stronger evidence?), or escalation to a supervisor.</p>
+<p><strong>Resource contention</strong>: Multiple agents need the same resource (file, database connection, API rate limit slot). Resolved through locking (one agent at a time), queuing (agents wait for their turn), or partitioning (each agent gets dedicated resources).</p>
+<p><strong>Goal misalignment</strong>: Agents optimized for different objectives may work at cross-purposes. A code-generation agent wants to add features; a testing agent wants to break things. These goals are naturally in tension. A supervisor must balance these conflicting priorities, often by defining explicit trade-off rules (e.g., “feature velocity is more important than 100% coverage for non-critical paths”).</p>
+</section>
+<section id="failure-modes-in-multi-agent-systems" class="level2" data-number="20.5">
+<h2 data-number="20.5" class="anchored" data-anchor-id="failure-modes-in-multi-agent-systems"><span class="header-section-number">20.5</span> Failure Modes in Multi-Agent Systems</h2>
+<section id="cascading-failures" class="level3" data-number="20.5.1">
+<h3 data-number="20.5.1" class="anchored" data-anchor-id="cascading-failures"><span class="header-section-number">20.5.1</span> Cascading Failures</h3>
+<p>One agent’s failure propagates to others. If the Planner agent produces an incorrect plan, all Workers execute against a flawed specification, wasting their work. Mitigation: validate outputs at each handoff point, use timeouts to detect hung agents, and design graceful degradation (if one Worker fails, others can continue on independent tasks).</p>
+</section>
+<section id="coordination-overhead" class="level3" data-number="20.5.2">
+<h3 data-number="20.5.2" class="anchored" data-anchor-id="coordination-overhead"><span class="header-section-number">20.5.2</span> Coordination Overhead</h3>
+<p>The cost of communication and coordination can exceed the benefit of parallelism. If agents spend more time sending messages and waiting for responses than doing actual work, the system is over-coordinated. Mitigation: batch communication, reduce synchronization points, and allow agents to operate more independently with periodic synchronization.</p>
+</section>
+<section id="groupthink" class="level3" data-number="20.5.3">
+<h3 data-number="20.5.3" class="anchored" data-anchor-id="groupthink"><span class="header-section-number">20.5.3</span> Groupthink</h3>
+<p>Agents that share too much context or are initialized from similar prompts converge on similar thinking patterns, reducing the diversity that multi-agent systems rely on. If all agents agree all the time, there is no benefit to having multiple agents. Mitigation: deliberately initialize agents with different system prompts, different model temperatures, or even different underlying models. Encourage debate rather than consensus.</p>
+</section>
+<section id="free-riding" class="level3" data-number="20.5.4">
+<h3 data-number="20.5.4" class="anchored" data-anchor-id="free-riding"><span class="header-section-number">20.5.4</span> Free-Riding</h3>
+<p>Some agents may contribute little while deriving value from others’ work. In a code review system, one agent might always approve changes without meaningful review. Mitigation: require each agent to produce explicit justification for its outputs, audit contribution quality periodically, and rotate agent roles to prevent complacency.</p>
+</section>
+</section>
+<section id="design-principles-for-robust-multi-agent-systems" class="level2" data-number="20.6">
+<h2 data-number="20.6" class="anchored" data-anchor-id="design-principles-for-robust-multi-agent-systems"><span class="header-section-number">20.6</span> Design Principles for Robust Multi-Agent Systems</h2>
+<ol type="1">
+<li><p><strong>Define clear interfaces</strong>: Each agent should have a well-defined API — what inputs it accepts, what outputs it produces, and what guarantees it offers. This allows agents to be developed, tested, and deployed independently.</p></li>
+<li><p><strong>Idempotent operations</strong>: Agent actions should be safe to repeat. If two agents attempt the same operation, the result should be the same as if one had done it. This eliminates a major class of coordination bugs.</p></li>
+<li><p><strong>Isolate failures</strong>: Design the system so that one agent’s failure does not crash the entire system. Use timeouts, circuit breakers, and fallback agents.</p></li>
+<li><p><strong>Audit trails</strong>: Every agent action should be logged with enough context to reconstruct what happened and why. In a multi-agent system, this is essential for debugging and accountability.</p></li>
+<li><p><strong>Start simple</strong>: Begin with the simplest multi-agent architecture that could work — often a single leader with a few workers — and add complexity only when specific failure modes or performance bottlenecks justify it.</p></li>
+</ol>
+<p>Multi-agent systems offer a powerful path to scaling agent capabilities beyond what any single agent can achieve. But the complexity they introduce demands careful design, deliberate communication patterns, and robust failure handling. When done well, the result is a system that is more capable, more reliable, and more adaptable than any single agent could be.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../chapters/ch18.html" class="pagination-link" aria-label="Chapter 18 — Coding Agents and Software Workflows">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">Chapter 18 — Coding Agents and Software Workflows</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../chapters/ch20.html" class="pagination-link" aria-label="Chapter 20 — Human-in-the-Loop and Agent Failure Modes">
+        <span class="nav-page-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">Chapter 20 — Human-in-the-Loop and Agent Failure Modes</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
